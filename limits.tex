@@ -10,7 +10,9 @@ Proposition~\ref{prop:lift} in the last digit. Write $S$ for this support. For a
 uniform incident pair, every line belongs to $S$ with probability
 $D/B$ by transitivity.
 
-\subsection{Determinism and fixed lists}
+\subsection{Determinism and fixed lists}\label{sec:7.1}
+\ReaderPartOf{thm:access}%
+\ReaderPlate{4}%
 
 Let $a=\lfloor(D-1)/2\rfloor$. Run a deterministic adaptive reader
 on $A_0$. If for some $S$ at most $a$ queries fall in $S$, take
@@ -36,7 +38,8 @@ and the first $D-a$ on the other. Each input has only $a$ errors
 relative to its own message. They differ at $D-2a\le2$ positions,
 each marginally uniform, so the same argument gives $2M/B\ge1/3$.
 
-\subsection{Confidence under adaptive access}
+\subsection{Confidence under adaptive access}\label{sec:7.2}
+\ReaderPartOf{thm:access}%
 
 Run $b$ independent copies of the two-batch algorithm with their
 respective first batches in parallel, then their second batches
@@ -74,19 +77,21 @@ For $\varepsilon\le1/3$, $\log(5/(12\varepsilon))$ is bounded
 below by a positive constant times $\log(1/\varepsilon)$.
 Since $B/D=UJ/((q+1)(J-1))$, this proves the lower bound in
 this range of $M$. For $M>B/16$ it holds directly. Zero probes
-cannot distinguish two exact arrays. This proves
+cannot distinguish two exact arrays. This proves\proves{thm:access}\uses{sec:limits, eq:promise, sec:records, lem:plane-distance, sec:3.1, prop:star, prop:integration, prop:lift, lem:votes, lem:extract, lem:sample, lem:threshold, lem:overlap}
 Theorem~\ref{thm:access}.
 
-\subsection{When the promise must be tested}
+\subsection{When the promise must be tested}\label{sec:7.3}
+\ReaderFocus{prop:verification}%
 
-\begin{proposition}\label{prop:verification}
+\begin{proposition}[Probes needed to decide the fault promise]\label{prop:verification}\uses{eq:promise}
 Suppose a reader must decide on every input whether any message
 satisfies \eqref{eq:promise}. For error probability at most
 $\varepsilon<1/2$, some yes instance requires at least
 $(1-2\varepsilon)(B-s-e)$ expected probes, where
 $s=D\bmod 2$ and $e=(D-s)/2-1$. The bound holds even if erasure
 locations are given.
-\end{proposition}
+\end{proposition}\uses{thm:access}
+\ReaderPlate{13}%
 \begin{proof}
 Erase $s$ records and change $e$ others in an exact array.
 This is a yes instance. Changing any one pristine record now gives

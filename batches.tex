@@ -1,4 +1,5 @@
 \section{Selecting the second batch}\label{sec:batches}
+\ReaderPartOf{thm:access}%
 
 We prove the constant-error upper bound in Theorem~\ref{thm:access}.
 For a point $X$
@@ -6,7 +7,7 @@ its pencil consists of the lines through $X$. We will only expand
 a bounded number of stars, even if a different digit is difficult
 on each of many target lines.
 
-\subsection{A sample valid for every digit}
+\subsection{A sample valid for every digit}\label{sec:6.1}
 
 Choose a uniformly random ordered basis over $\mathbb F_q$ and
 take the targets of Proposition~\ref{prop:integration}, making
@@ -33,10 +34,11 @@ of these punctured planes, so $\mu_L<1$. Write $\overline X_L$ for
 the mean of $X_P$ over the sample. These weights and means are used
 only in the proof.
 
-\begin{lemma}\label{lem:sample}
+\begin{lemma}[Sampling bound for every target]\label{lem:sample}\uses{sec:6.1}
 With probability at least $5/6$, every target satisfies
 $\overline X_L\le\mu_L+1/8$.
-\end{lemma}
+\end{lemma}\uses{eq:promise, prop:integration, sec:6.1}
+\ReaderPlate{9}%
 \begin{proof}
 Condition on the determining set. The population mean is at most
 $\mu_L$ since $D=qt$. The second moment is at most $2\mu_L$ since
@@ -62,11 +64,12 @@ punctured plane votes of Lemma~\ref{lem:votes} from the same sample,
 without a vote for $L$ itself. Accept a candidate if its score is at
 least $kq/4$. Lemma~\ref{lem:extract} implements this test.
 
-\begin{lemma}\label{lem:threshold}
+\begin{lemma}[Correctness of accepted votes]\label{lem:threshold}\uses{lem:sample, sec:6.1}
 On the event of Lemma~\ref{lem:sample}, at any digit with the
 correct earlier prefix every acceptance is correct. Every
 inconclusive target satisfies $W_L>5D/8$.
-\end{lemma}
+\end{lemma}\uses{lem:sample, lem:votes, prop:lift, sec:6.1}
+\ReaderPlate{10}%
 \begin{proof}
 The current cost on each punctured plane is at most its original
 weight $w_P$. The true score there is at least $q-w_P$ and also
@@ -84,17 +87,19 @@ The estimate uses only the fixed raw fault weights. Thus even a
 digit chosen after seeing the earlier replies satisfies the same
 implication. There is no sum of failure probabilities over digits.
 
-\subsection{Why one request locates the others}
+\subsection{Why one request locates the others}\label{sec:6.2}
+\ReaderPlate{12}%
 
 Let $f_X$ be the total weight in the pencil of $X$. Call a point
 heavy if $f_X>D/8$. Its target degree is the number of determining
 lines passing through it.
 
-\begin{lemma}\label{lem:overlap}
+\begin{lemma}[Intersection of lines with high star weight]\label{lem:overlap}\uses{sec:6.1, sec:6.2}
 Any two distinct lines $L,M$ with $W_L,W_M>5D/8$ meet in a
 heavy point. With probability at least $5/6$ every heavy point
 has target degree at most $H$.
-\end{lemma}
+\end{lemma}\uses{eq:promise, prop:integration, sec:6.1}
+\ReaderPlate{11}%
 \begin{proof}
 The two punctured stars overlap in weight greater than $D/4$
 by \eqref{eq:promise}. For skew lines at most $(q+1)^2$ lines

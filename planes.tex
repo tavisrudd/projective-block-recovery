@@ -1,4 +1,5 @@
 \section{Recovering a line block from its planes}\label{sec:planes}
+\ReaderFocus{prop:star}%
 
 Call a complete first-order line record a \emph{block}.
 Fix a line $L$. Its \emph{star} consists of $L$ and all lines meeting
@@ -9,7 +10,7 @@ projection modulo the plane. We keep this information as a vote
 for a set of blocks. The sets from two different planes intersect
 in at most one block.
 
-\subsection{Interpolation on pencils}
+\subsection{Interpolation on pencils}\label{sec:3.1}
 
 A word on a plane $P$ consists of the defects on its lines arising
 from some heights at its points. The blocks still take values in
@@ -18,13 +19,13 @@ every component further to $V/P$ gives the \emph{exterior word}.
 A pencil consists of all the lines of $P$ through one point,
 its center.
 
-\begin{lemma}\label{lem:plane}
+\begin{lemma}[Determination of plane words by pencils]\label{lem:plane}\uses{sec:records, sec:3.1}
 One pencil and a line avoiding its center determine the exterior
 word from its values there. Three pencils with noncollinear centers
 determine the full word from its values there. In the second case,
 if the given blocks vanish then the heights on $P$ agree modulo
 their points with a single linear map from $P$ to $V$.
-\end{lemma}
+\end{lemma}\uses{eq:record, sec:records}
 
 \begin{proof}
 Take differences, so that the prescribed blocks vanish.
@@ -80,13 +81,13 @@ $h(x)$ vanish. Thus $h(x)$ is zero modulo $x$. Restoring the
 subtracted maps proves the result.
 \end{proof}
 
-\begin{lemma}\label{lem:plane-distance}
+\begin{lemma}[Distances between plane words]\label{lem:plane-distance}\uses{sec:3.1}
 Distinct full words on a plane differ on at least $q$ lines.
 Distinct exterior words differ on at least $q+1$ lines.
 For two full words predicting different blocks at $L$, the
 punctured distance is at least $q$ if the predictions have
 different projections modulo $P$, and at least $q-1$ otherwise.
-\end{lemma}
+\end{lemma}\uses{lem:plane}
 
 \begin{proof}
 If the full words differ on at most $q-1$ lines, at least
@@ -119,7 +120,8 @@ other line the height enters some block component with nonzero
 coefficient and nonzero image in the quotient. No line away
 from $X$ changes.
 
-\subsection{Votes from a punctured plane}
+\subsection{Votes from a punctured plane}\label{sec:3.2}
+\ReaderPlate{2}%
 
 Charge one for each erasure and two for each disagreement at an
 unerased position. On projection keep every erasure, even when
@@ -157,14 +159,15 @@ Each system uses $O(rq^2)$ scalar unknowns and $O(rq^3)$ equations.
 Score a block by adding one for each vote containing it and
 subtracting one for each other vote. Count repeated votes separately.
 
-\begin{lemma}\label{lem:votes}
+\begin{lemma}[Number and scores of votes]\label{lem:votes}\uses{sec:3.2}
 A punctured plane casts at most $q$ votes. If the true word
 has punctured cost $w_P$, its block $b$ at $L$ scores at least
 $q-w_P$ from the plane. For any collection of distinct planes
 through $L$, the combined score of two distinct blocks is at
 most two. This last bound still holds with one extra singleton
 vote for the received block at $L$ if it is unerased.
-\end{lemma}
+\end{lemma}\uses{lem:plane-distance, sec:3.1, sec:3.2}
+\ReaderPlate{7}%
 
 \begin{proof}
 The count follows from the rule. If the first search succeeds,
@@ -188,14 +191,14 @@ plane can project them to the same value, and it casts at most
 one fiber vote.
 \end{proof}
 
-\subsection{Finding a block without enumerating its alphabet}
+\subsection{Finding a block without enumerating its alphabet}\label{sec:3.3}
 
-\begin{lemma}\label{lem:extract}
+\begin{lemma}[Finding the block above a threshold]\label{lem:extract}\uses{lem:votes}
 For $m$ votes as in Lemma~\ref{lem:votes} and any threshold
 at least two, one can find the unique block reaching the threshold
 or report that none exists in $O((m+1)\operatorname{poly}(q,r))$
 field operations and comparisons.
-\end{lemma}
+\end{lemma}\uses{lem:votes, sec:3.1}\ReaderCites{misra}
 
 \begin{proof}
 Any two votes at distinct positions intersect in at most one
@@ -226,12 +229,13 @@ Lemma~\ref{lem:votes} gives uniqueness. Intersections, comparisons
 and membership tests each cost polynomial work in $q,r$.
 \end{proof}
 
-\begin{proposition}\label{prop:star}
+\begin{proposition}[Recovery of a block from its star]\label{prop:star}\uses{sec:records, sec:planes}
 If the star of $L$ contains $e$ erroneous blocks and $s$ erasures
 with $2e+s<D$, the true block at $L$ can be recovered from that
 star alone. The decoder uses $1+t(q^2+q)$ indexed probes and
 $t\operatorname{poly}(q,r)$ field operations and comparisons.
-\end{proposition}
+\end{proposition}\uses{lem:votes, lem:extract, sec:3.2}
+\ReaderPlate{3}%
 
 \begin{proof}
 Enumerate the planes by normalized nonzero directions in $V/L$.

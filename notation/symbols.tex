@@ -1,121 +1,141 @@
 % paper-start
 \ReaderSymbol{paper-start}{U}
   {Number of points}{Cardinality}
-  {The projective space has $U=(q^r-1)/(q-1)=1+qJ$ points.}
+  {The number $U=(q^r-1)/(q-1)=1+qJ$ of points of the projective space, that is of one-dimensional subspaces of $V=\mathbb F_q^r$.}
   {}
   {sec:question}
+
 % sec:question
 \ReaderUse{sec:question}{paper-start}{U}
 \ReaderSymbol{sec:question}{V}
   {Ambient space}{Vector space}
-  {Points, lines and planes are subspaces of $V=\mathbb F_q^r$ of dimensions one, two and three.}
+  {The space $V=\mathbb F_q^r$ with $r\ge3$. Points, lines and planes are its subspaces of dimensions one, two and three.}
   {}
   {sec:question}
 \ReaderSymbol{sec:question}{q}
   {Field size}{Prime power}
-  {The base field $\mathbb F_q$ has $q$ elements. Each projective line has $q+1$ points.}
+  {The number of elements of the base field $\mathbb F_q$. A projective line has $q+1$ points.}
   {}
   {sec:question}
 \ReaderSymbol{sec:question}{r}
   {Ambient dimension}{Integer}
-  {The vector space has dimension $r\ge 3$, so the projective dimension is $r-1$.}
+  {The dimension $r\ge3$ of the vector space $V=\mathbb F_q^r$.}
   {}
   {sec:question}
 \ReaderSymbol{sec:question}{J}
-  {Pencil size}{Cardinality}
-  {Each point lies on $J=(q^{r-1}-1)/(q-1)$ lines.}
+  {Lines through a point}{Cardinality}
+  {The number $J=(q^{r-1}-1)/(q-1)$ of lines through a given point.}
   {}
   {sec:question}
 \ReaderSymbol{sec:question}{B}
   {Number of lines}{Cardinality}
-  {A complete scan reads $B=UJ/(q+1)$ line records.}
+  {The number $B=UJ/(q+1)$ of lines of the projective space, which is also the number of records in the array.}
   {}
   {sec:question}
 \ReaderSymbol{sec:question}{t}
   {Planes through a line}{Cardinality}
-  {Each target lies in $t=(q^{r-2}-1)/(q-1)$ planes.}
+  {The number $t=(q^{r-2}-1)/(q-1)$ of planes that contain a given line.}
   {}
   {sec:question}
 \ReaderSymbol{sec:question}{D}
-  {Minimum block distance}{Line count}
-  {Distinct messages differ on at least $D=qt=J-1$ lines. A change at one point attains this bound after restoring the frame.}
+  {Minimum distance}{Integer}
+  {The number $D=qt=J-1$. The promise on the faults is $2e+s<D$.}
   {}
-  {thm:access}
+  {sec:question}
+\ReaderDetail{sec:question}{D}{fact}{For either record model, $D$ is the minimum number of records in which the arrays of two distinct messages differ.}
 \ReaderSymbol{sec:question}{e}
-  {Replacements}{Line count}
-  {Each of the $e$ incorrect records costs two units in $2e+s<D$.}
+  {Replaced records}{Count}
+  {The number of records of the received array that were replaced by different ones, relative to the transmitted array.}
   {}
   {eq:promise}
 \ReaderSymbol{sec:question}{s}
-  {Erasures}{Line count}
-  {Each of the $s$ missing records costs one unit in $2e+s<D$.}
+  {Erased records}{Count}
+  {The number of records of the received array that are erased.}
   {}
   {eq:promise}
 \ReaderSymbol{sec:question}{n}
-  {Lift precision}{Integer}
-  {Lifted coordinates are recorded modulo $p^n$ with $n\ge 2$.}
+  {Precision}{Integer}
+  {The number of $p$-adic digits of the lifted coordinates, with $n\ge2$. Their coordinates lie in the ring $W_n(\mathbb F_q)$, where $p$ is the characteristic of $\mathbb F_q$.}
   {}
-  {sec:lift}
+  {sec:5.1}
 \ReaderSymbol{sec:question}{\varepsilon}
-  {Failure tolerance}{Probability}
-  {Maximum allowed probability of failure for each fixed input in the stated domain.}
+  {Failure probability}{Real number}
+  {The allowed probability of failure. The reader must succeed with probability at least $1-\varepsilon$ on every input that satisfies $2e+s<D$, where $0<\varepsilon\le1/3$.}
   {}
   {thm:access}
+
+% related-storage
+\ReaderSymbol{related-storage}{k}
+  {Dimension parameter}{Integer}
+  {The dimension parameter of the storage code in the cited work.}
+  {}
+  {sec:question}
+\ReaderSymbol{related-storage}{s}
+  {Erased nodes}{Count}
+  {The number of erased nodes of the storage code in the cited work.}
+  {}
+  {sec:question}
+\ReaderSymbol{related-storage}{e}
+  {Erroneous nodes}{Count}
+  {The number of erroneous nodes of the storage code in the cited work.}
+  {}
+  {sec:question}
+
 % sec:records
 \ReaderUse{sec:records}{sec:question}{V}
 \ReaderUse{sec:records}{sec:question}{r}
 \ReaderSymbol{sec:records}{X}
-  {Projective point}{Subspace}
-  {The one-dimensional subspace spanned by the normalized vector $x$.}
+  {Point}{Subspace}
+  {A point of the projective space, that is the one-dimensional subspace of $V$ spanned by its representative $x$.}
   {}
   {sec:records}
 \ReaderSymbol{sec:records}{x}
-  {Point representative}{Vector}
-  {Normalize the first nonzero coordinate of the point to one. This coordinate is its pivot.}
+  {Representative of a point}{Vector}
+  {The vector that spans the point $X$ and has first nonzero coordinate one. That coordinate is its pivot. In a line record, $x$ represents the first anchor.}
   {}
   {sec:records}
 \ReaderSymbol{sec:records}{y}
   {Second anchor}{Vector}
-  {Together with $x$, this representative fixes the coordinates on the line.}
-  {}
-  {eq:record}
-\ReaderSymbol{sec:records}{L}
-  {Record address}{Projective line}
-  {A probe at $L$ reads one block containing all the measurements on this line.}
-  {}
-  {eq:record}
-\ReaderSymbol{sec:records}{h}
-  {Height}{Displacement field}
-  {The displacement at $X$ is a class in $V/X$. Extend homogeneously and normalize to zero on the frame.}
+  {The representative of the second of the two points of the line $L$ that are fixed as anchors.}
   {}
   {sec:records}
-\ReaderAlias{sec:records}{h}{h(x)}
+\ReaderSymbol{sec:records}{L}
+  {Line}{Subspace}
+  {A two-dimensional subspace of $V$, which is the address of one record. Two different points of $L$ are fixed as its anchors.}
+  {}
+  {sec:records}
+\ReaderSymbol{sec:records}{h}
+  {Heights}{Function on points}
+  {A displacement $h(x)\in V/X$ for each point $X$, extended by $h(ax)=a\,h(x)$ for nonzero scalars $a$. In the normalized message $h$ vanishes on the $r$ coordinate points and the all-ones point.}
+  {}
+  {sec:records}
 \ReaderSymbol{sec:records}{c}
-  {Point parameter}{Nonzero scalar}
-  {As $c$ varies, $x+cy$ runs through the directions on the line other than its anchors.}
+  {Parameter on a line}{Nonzero scalar}
+  {An element of $\mathbb F_q^\times$. The vectors $x+cy$ span the points of $L$ other than the two anchors.}
   {}
   {eq:record}
 \ReaderSymbol{sec:records}{z_c}
-  {Remaining point}{Vector}
-  {The normalized representative of the direction $x+cy=\lambda_c z_c$.}
+  {Third point on a line}{Vector}
+  {The representative of the point spanned by $x+cy$, so that $x+cy=\lambda_c z_c$.}
   {}
-  {eq:record}
+  {sec:records}
 \ReaderSymbol{sec:records}{\lambda_c}
   {Normalization factor}{Nonzero scalar}
-  {The pivot entry of $x+cy$ before normalization, so $x+cy=\lambda_c z_c$.}
+  {The scalar with $x+cy=\lambda_c z_c$, that is the first nonzero coordinate of $x+cy$.}
   {}
-  {eq:record}
+  {sec:records}
 \ReaderSymbol{sec:records}{\delta h}
   {Defect array}{First-order records}
-  {Each component measures $\lambda_c h(z_c)-h(x)-c h(y)$ modulo $L$.}
+  {The array of all first-order line records. Its component at a line $L$ and $c\in\mathbb F_q^\times$ is $\lambda_c h(z_c)-h(x)-c\,h(y)$ modulo $L$.}
   {}
   {eq:record}
 \ReaderAlias{sec:records}{\delta h}{(\delta h)_{L;c}}
 \ReaderSymbol{sec:records}{M}
-  {Frame adjustment}{Linear map}
-  {Adding $Mx$ to each height leaves all line defects unchanged.}
+  {Linear change of heights}{Endomorphism of $V$}
+  {Any endomorphism of $V$. Adding the class of $Mx$ modulo $X$ to each height $h(x)$ preserves all records.}
   {}
   {sec:records}
+
 % sec:planes
 \ReaderUse{sec:planes}{sec:question}{q}
 \ReaderUse{sec:planes}{sec:question}{r}
@@ -123,95 +143,148 @@
 \ReaderUse{sec:planes}{sec:question}{t}
 \ReaderUse{sec:planes}{sec:question}{D}
 \ReaderUse{sec:planes}{sec:question}{J}
-\ReaderUse{sec:planes}{sec:question}{e}
-\ReaderUse{sec:planes}{sec:question}{s}
 \ReaderUse{sec:planes}{sec:records}{L}
 \ReaderUse{sec:planes}{sec:records}{X}
 \ReaderUse{sec:planes}{sec:records}{x}
 \ReaderSymbol{sec:planes}{P}
-  {Plane through the target}{Subspace}
-  {The three-dimensional subspace containing $L$. Removing the target record gives a punctured plane.}
+  {Plane}{Subspace}
+  {A three-dimensional subspace of $V$. When a target line $L$ is fixed, $P$ contains $L$.}
   {}
   {sec:planes}
 \ReaderSymbol{sec:planes}{M}
   {Line in the plane}{Subspace}
-  {Project the record at $M$ from $V/M$ to $V/P$ to get its exterior measurement.}
+  {A line contained in the plane $P$. Its block has values in $V/M$, and its exterior block has values in $V/P$.}
   {}
-  {sec:planes}
+  {sec:3.1}
 \ReaderSymbol{sec:planes}{\pi_P}
-  {Exterior projection}{Block map}
-  {Project each component of the target block from $V/L$ to $V/P$. A fiber vote supports every block with a specified projection.}
+  {Projection modulo a plane}{Linear map}
+  {The componentwise projection $(V/L)^{q-1}\to(V/P)^{q-1}$ for a plane $P$ that contains $L$.}
   {}
-  {sec:planes}
-\ReaderSymbol{sec:planes}{m}
-  {Vote count}{Integer}
-  {The extraction procedure tests a threshold against a collection of $m$ votes.}
-  {}
-  {lem:extract}
-\ReaderSymbol{sec:planes}{c}
-  {Full word cost}{Weighted count}
-  {Count erasures once and disagreements twice off the target. A full word qualifies at cost at most $q-2$.}
-  {}
-  {lem:votes}
-\ReaderSymbol{sec:planes}{c'}
-  {Exterior word cost}{Weighted count}
-  {If no full word qualifies, the projected search accepts an exterior word of cost at most $q-1$.}
-  {}
-  {lem:votes}
-\ReaderSymbol{sec:planes}{a}
-  {Predicted block}{Line record}
-  {One of two blocks under comparison. In the vote rule it is the qualifying full word’s prediction at $L$.}
-  {}
-  {lem:votes}
-\ReaderSymbol{sec:planes}{b}
-  {True block}{Line record}
-  {The second block under comparison. In the vote bound this is the true block, scoring at least $q-w_P$.}
-  {}
-  {lem:votes}
-\ReaderSymbol{sec:planes}{w_P}
-  {True cost}{Weighted count}
-  {The punctured cost of the true full word counts disagreements twice and erasures once.}
-  {}
-  {lem:votes}
-\ReaderSymbol{sec:planes}{m_P}
-  {Votes from a full word}{Integer}
-  {A qualifying word yields $m_P=q-c$ votes, one for a fiber and the rest for a singleton.}
-  {}
-  {lem:votes}
+  {sec:3.1}
+
 % proof-lem:plane
 \ReaderUse{proof-lem:plane}{sec:records}{h}
-% proof-lem:extract
-\ReaderSymbol{proof-lem:extract}{h}
-  {Support count}{Integer}
-  {A qualifying block belongs to $h>m/2$ votes. This gives at least $3h-m$ occurrences in the stream.}
+\ReaderUse{proof-lem:plane}{sec:records}{y}
+\ReaderUse{proof-lem:plane}{sec:records}{c}
+\ReaderSymbol{proof-lem:plane}{e_1}
+  {Pencil centers}{Basis vectors}
+  {The centers of the three pencils give a basis $e_1,e_2,e_3$ of $P$.}
+  {}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{e_1}{e_2,e_3,e_k}
+\ReaderSymbol{proof-lem:plane}{x_i}
+  {Coordinate}{Scalar}
+  {The $i$th coordinate of $x$ in the basis $e_1,e_2,e_3$ of pencil centers.}
+  {}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{x_i}{x_j,x_k}
+\ReaderSymbol{proof-lem:plane}{h_i(x)}
+  {Height coordinate}{Scalar}
+  {The $i$th coordinate of a representative of the height $h(x)$ in the basis $e_1,e_2,e_3$, after the subtractions that put all heights in $P$.}
+  {}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{h_i(x)}{h_j(x)}
+\ReaderSymbol{proof-lem:plane}{f_{ij}}
+  {Normalized height difference}{Function on $\mathbb F_q^\times$}
+  {The function with $f_{ij}(x_j/x_i)=h_i(x)/x_i-h_j(x)/x_j$ whenever $x_ix_j\ne0$. After a diagonal map is subtracted, $f_{ij}(1)=0$.}
+  {}
+  {lem:plane}
+\ReaderAlias{proof-lem:plane}{f_{ij}}{f_{12},f_{23},f_{13}}
+
+% sec:3.1
+\ReaderSymbol{sec:3.1}{a}
+  {First candidate block}{Element of $(V/L)^{q-1}$}
+  {One of two distinct blocks $a,b$ at the line $L$.}
+  {}
+  {sec:3.1}
+\ReaderSymbol{sec:3.1}{b}
+  {Second candidate block}{Element of $(V/L)^{q-1}$}
+  {One of two distinct blocks $a,b$ at the line $L$.}
+  {}
+  {sec:3.1}
+
+% sec:3.2
+\ReaderSymbol{sec:3.2}{a}
+  {Block predicted by a plane}{Element of $(V/L)^{q-1}$}
+  {The block at $L$ of the full plane word that the first search finds.}
+  {}
+  {sec:3.2}
+\ReaderSymbol{sec:3.2}{c}
+  {Cost of the full word}{Integer}
+  {The punctured cost of the full plane word that the first search finds. It counts one for each erasure and two for each disagreement on the lines of $P$ other than $L$, and $c\le q-2$.}
+  {}
+  {sec:3.2}
+\ReaderSymbol{sec:3.2}{c'}
+  {Cost of the exterior word}{Integer}
+  {The punctured cost, against the projected data, of the exterior word that the second search finds. Here $c'\le q-1$.}
+  {}
+  {sec:3.2}
+\ReaderSymbol{sec:3.2}{b}
+  {True block}{Element of $(V/L)^{q-1}$}
+  {The block at $L$ of the true word.}
+  {}
+  {lem:votes}
+\ReaderSymbol{sec:3.2}{w_P}
+  {Cost of the true word}{Integer}
+  {The punctured cost of the true word on the plane $P$. It counts one for each erasure and two for each error on the lines of $P$ other than $L$.}
+  {}
+  {lem:votes}
+\ReaderSymbol{sec:3.2}{m_P}
+  {Votes after a full word}{Integer}
+  {The number $m_P=q-c$ of votes that the plane $P$ casts when the first search succeeds. One of them is the vote for a fiber of $\pi_P$.}
+  {}
+  {lem:votes}
+
+% sec:3.3
+\ReaderUse{sec:3.3}{sec:3.2}{b}
+\ReaderSymbol{sec:3.3}{m}
+  {Number of votes}{Integer}
+  {The number of votes in the collection that is searched, counted with repetitions.}
   {}
   {lem:extract}
+\ReaderSymbol{sec:3.3}{e}
+  {Errors in the star}{Count}
+  {The number of erroneous blocks in the star of $L$.}
+  {}
+  {prop:star}
+\ReaderSymbol{sec:3.3}{s}
+  {Erasures in the star}{Count}
+  {The number of erased blocks in the star of $L$.}
+  {}
+  {prop:star}
+
+% proof-lem:extract
+\ReaderSymbol{proof-lem:extract}{h}
+  {Support of a block}{Integer}
+  {The number of votes that contain a given qualifying block. Since its score is positive, $h>m/2$.}
+  {}
+  {lem:extract}
+
 % sec:integration
 \ReaderUse{sec:integration}{paper-start}{U}
 \ReaderUse{sec:integration}{sec:question}{q}
 \ReaderUse{sec:integration}{sec:question}{r}
 \ReaderUse{sec:integration}{sec:question}{V}
+\ReaderUse{sec:integration}{sec:question}{B}
+\ReaderUse{sec:integration}{sec:question}{t}
 \ReaderUse{sec:integration}{sec:records}{x}
-\ReaderSymbol{sec:integration}{h(x)}
-  {Height at a point}{Displacement}
-  {The two joins determine this height modulo the point spanned by $x$.}
-  {}
-  {prop:integration}
+\ReaderUse{sec:integration}{sec:records}{h}
 \ReaderSymbol{sec:integration}{x_i}
   {Coordinate}{Scalar}
-  {The coefficient of the $i$th basis vector in $x$.}
+  {The $i$th coordinate of $x$ in the chosen basis of $V$.}
   {}
   {prop:integration}
 \ReaderSymbol{sec:integration}{e_i}
-  {Coordinate direction}{Basis vector}
-  {The join with this basis point gives one projection of the unknown height.}
+  {Basis vector}{Vector}
+  {The $i$th vector of the chosen ordered basis of $V$.}
   {}
   {prop:integration}
 \ReaderSymbol{sec:integration}{C}
-  {Target count factor}{Constant}
-  {At most $CU$ determining lines suffice, with $C=2+2(2+q+q^2)$.}
+  {Size factor of the determining set}{Integer}
+  {The constant $C=2+2(2+q+q^2)$. The records on some set of at most $CU$ lines determine the normalized heights.}
   {}
   {prop:integration}
+
 % sec:lift
 \ReaderUse{sec:lift}{paper-start}{U}
 \ReaderUse{sec:lift}{sec:question}{q}
@@ -229,226 +302,258 @@
 \ReaderUse{sec:lift}{sec:records}{c}
 \ReaderUse{sec:lift}{sec:records}{z_c}
 \ReaderUse{sec:lift}{sec:records}{\lambda_c}
-\ReaderUse{sec:lift}{sec:records}{h}
-\ReaderSymbol{sec:lift}{(\delta h)_{L;c}}
-  {Correction defect}{First-order measurement}
-  {The change of complement coefficients gives $\lambda_c C_L\nu_k(u^\prime_c-u_c)$ modulo $L$.}
-  {}
-  {eq:lift-digit}
-\ReaderSymbol{sec:lift}{k}
-  {Known precision}{Digit count}
-  {The prefix modulo $p^k$ is known. One step recovers the correction modulo $p^{k+1}$ for $1\le k<n$.}
-  {}
-  {prop:lift}
 \ReaderSymbol{sec:lift}{p}
-  {Residue characteristic}{Prime}
-  {The base field has size $q=p^f$. Each new digit increases the modulus by a factor of $p$.}
+  {Characteristic}{Prime}
+  {The characteristic of $\mathbb F_q$, so that $q=p^f$.}
   {}
   {sec:5.1}
 \ReaderSymbol{sec:lift}{f}
-  {Extension degree}{Integer}
-  {The residue field has degree $f$ over its prime field.}
+  {Degree of the field}{Integer}
+  {The degree of $\mathbb F_q$ over its prime field, so that $q=p^f$.}
   {}
   {sec:5.1}
 \ReaderSymbol{sec:lift}{R_j}
-  {Unramified coefficient ring}{Ring}
-  {The length-$j$ ring $W_j(\mathbb F_q)$ has residue field $\mathbb F_q$ and characteristic $p^j$.}
+  {Coefficient ring}{Ring}
+  {The unramified ring $W_j(\mathbb F_q)$ of length $j$, for $1\le j\le n$. It is $(\mathbb Z/p^j\mathbb Z)[T]/(P)$, where $P$ is a monic polynomial in $T$ of degree $f$, the same for all $j$, whose reduction modulo $p$ defines $\mathbb F_q$. In particular $R_1=\mathbb F_q$.}
   {}
   {sec:5.1}
-\ReaderAlias{sec:lift}{R_j}{R_n, R_1, R_{k+1}}
-\ReaderSymbol{sec:lift}{P}
-  {Defining polynomial}{Monic polynomial}
-  {The same degree-$f$ polynomial defines the rings at all precisions. Its reduction defines the residue field.}
-  {}
-  {sec:5.1}
+\ReaderAlias{sec:lift}{R_j}{R_n,R_1,R_{k+1}}
 \ReaderSymbol{sec:lift}{v}
-  {Normalized lifts}{Column family}
-  {The column $v_x$ reduces to $x$ and has pivot entry one. The frame columns are fixed.}
+  {Normalized lift}{Family of columns}
+  {One column $v_x\in R_n^r$ for each point. It reduces to $x$ and has entry one at the pivot of $x$. The columns of the coordinate points and of the all-ones point are fixed.}
   {}
   {sec:5.1}
-\ReaderAlias{sec:lift}{v}{v_x}
+\ReaderAlias{sec:lift}{v}{v_x,v_y,v_{z_c}}
 \ReaderSymbol{sec:lift}{C_L}
-  {Complement matrix}{Standard columns}
-  {These $r-2$ columns complete the two anchors to a basis. Their images give coordinates modulo $L$.}
+  {Complement of a line}{Matrix}
+  {A fixed ordered matrix of $r-2$ standard columns that completes the two anchors of $L$ to a basis.}
   {}
   {sec:5.1}
 \ReaderSymbol{sec:lift}{a_c}
-  {First anchor coefficient}{Ring element}
-  {The coefficient of $v_x$ in the expansion of $v_{z_c}$ reduces to $1/\lambda_c$.}
+  {Coefficient of the first anchor}{Element of $R_n$}
+  {The coefficient of $v_x$ in $v_{z_c}=a_cv_x+b_cv_y+C_Lu_c$. Its residue is $1/\lambda_c$.}
   {}
   {sec:5.1}
 \ReaderSymbol{sec:lift}{b_c}
-  {Second anchor coefficient}{Ring element}
-  {The coefficient of $v_y$ in the expansion of $v_{z_c}$ reduces to $c/\lambda_c$.}
+  {Coefficient of the second anchor}{Element of $R_n$}
+  {The coefficient of $v_y$ in $v_{z_c}=a_cv_x+b_cv_y+C_Lu_c$. Its residue is $c/\lambda_c$.}
   {}
   {sec:5.1}
 \ReaderSymbol{sec:lift}{u_c}
-  {Complement coefficients}{Column}
-  {The coefficients along $C_L$ vanish modulo $p$. Their differences give the next defect after projection.}
-  {}
-  {eq:lift-digit}
-\ReaderSymbol{sec:lift}{R_L(v)}
-  {Lifted record}{Line block}
-  {The ordered tuple of all complement columns $u_c$ for the non-anchor points on $L$.}
+  {Complement coefficients}{Element of $(pR_n)^{r-2}$}
+  {The column of coefficients along $C_L$ in $v_{z_c}=a_cv_x+b_cv_y+C_Lu_c$.}
   {}
   {sec:5.1}
-\ReaderSymbol{sec:lift}{\nu_k}
-  {Digit extraction}{Quotient map}
-  {Send $p^k a$ modulo $p^{k+1}$ to $a\bmod p$. Apply this after taking the difference in the ring.}
+\ReaderSymbol{sec:lift}{R_L(v)}
+  {Lifted record}{Ordered tuple}
+  {The record $(u_c)_{c\in\mathbb F_q^\times}$ of the lift $v$ at the line $L$.}
+  {}
+  {sec:5.1}
+\ReaderSymbol{sec:lift}{k}
+  {Known precision}{Integer}
+  {The number of digits already known, with $1\le k<n$. The prefix modulo $p^k$ is given, and the next step recovers it modulo $p^{k+1}$.}
+  {}
+  {prop:lift}
+\ReaderSymbol{sec:lift}{L_0}
+  {Unchanged line}{Subspace}
+  {A line through $X$. A suitable change at the point $X$ alters exactly the records on the other $D$ lines through $X$.}
+  {}
+  {prop:lift}
+
+% sec:5.1
+\ReaderSymbol{sec:5.1}{P}
+  {Defining polynomial}{Monic polynomial}
+  {A monic polynomial of degree $f$, common to all the rings $R_j$, whose reduction modulo $p$ defines the field $\mathbb F_q$.}
+  {}
+  {sec:5.1}
+
+% sec:5.2
+\ReaderSymbol{sec:5.2}{u'_c}
+  {Coefficients of the second lift}{Elements and columns over $R_{k+1}$}
+  {The coefficients $a'_c,b'_c,u'_c$ in the expansion $v'_{z_c}=a'_cv'_x+b'_cv'_y+C_Lu'_c$ of the second lift $v'$.}
+  {}
+  {prop:lift}
+\ReaderAlias{sec:5.2}{u'_c}{a'_c,b'_c}
+\ReaderSymbol{sec:5.2}{\nu_k}
+  {Digit extraction}{Map $p^kR_{k+1}\to\mathbb F_q$}
+  {The map $\nu_k(p^ka)=a\bmod p$ on the ideal $p^kR_{k+1}$, applied entrywise to columns.}
+  {}
+  {prop:lift}
+\ReaderSymbol{sec:5.2}{v'}
+  {Second lift}{Family of columns}
+  {A normalized lift that agrees with $v$ modulo $p^k$. Both are taken modulo $p^{k+1}$. In the recovery step $v$ is the chosen extension of the known prefix and $v'$ is the true lift.}
+  {}
+  {prop:lift}
+\ReaderAlias{sec:5.2}{v'}{v'_x}
+\ReaderSymbol{sec:5.2}{h}
+  {Next digit of a difference}{Normalized heights}
+  {For two lifts $v,v'$ that agree modulo $p^k$, taken modulo $p^{k+1}$, the field $h(x)=\nu_k(v'_x-v_x)$ of heights modulo points. Each $h(x)$ has pivot coordinate zero, and $h$ vanishes on the frame.}
+  {}
+  {prop:lift}
+\ReaderSymbol{sec:5.2}{(\delta h)_{L;c}}
+  {Defect of the next digit}{Element of $V/L$}
+  {The component at $L$ and $c$ of the first-order record of $h$. It equals $\lambda_cC_L\nu_k(u'_c-u_c)$ modulo $L$.}
   {}
   {eq:lift-digit}
-\ReaderSymbol{sec:lift}{L_0}
-  {Unchanged line}{Projective line}
-  {The last-digit modification at $X$ preserves this one line through $X$.}
+\ReaderSymbol{sec:5.2}{b}
+  {Temporary erasures}{Count}
+  {The number of observed records that are erased for the current digit because they are malformed or disagree with the known prefix. When the prefix is correct, each of them is an original error.}
   {}
   {prop:lift}
-\ReaderSymbol{sec:lift}{b}
-  {Temporary erasures}{Line count}
-  {These malformed or prefix-inconsistent records come from original errors when the current prefix is correct.}
+\ReaderSymbol{sec:5.2}{e_k}
+  {Errors at the next digit}{Count}
+  {The number of erroneous first-order replies in the problem for the digit after the prefix modulo $p^k$.}
   {}
   {prop:lift}
-\ReaderSymbol{sec:lift}{e_k}
-  {Correction errors}{Line count}
-  {Number of incorrect unerased replies after conversion to the next digit.}
+\ReaderSymbol{sec:5.2}{s_k}
+  {Erasures at the next digit}{Count}
+  {The number $s_k=s+b$ of erased replies in the problem for the digit after the prefix modulo $p^k$.}
   {}
   {prop:lift}
-\ReaderSymbol{sec:lift}{s_k}
-  {Correction erasures}{Line count}
-  {Original erasures plus the temporary erasures at this step.}
-  {}
-  {prop:lift}
+
 % sec:batches
 \ReaderUse{sec:batches}{paper-start}{U}
 \ReaderUse{sec:batches}{sec:question}{q}
+\ReaderUse{sec:batches}{sec:question}{r}
+\ReaderUse{sec:batches}{sec:question}{V}
 \ReaderUse{sec:batches}{sec:question}{t}
 \ReaderUse{sec:batches}{sec:question}{D}
 \ReaderUse{sec:batches}{sec:question}{B}
 \ReaderUse{sec:batches}{sec:question}{J}
+\ReaderUse{sec:batches}{sec:question}{n}
 \ReaderUse{sec:batches}{sec:integration}{C}
 \ReaderUse{sec:batches}{sec:records}{L}
 \ReaderUse{sec:batches}{sec:records}{X}
 \ReaderUse{sec:batches}{sec:planes}{P}
-\ReaderUse{sec:batches}{sec:planes}{M}
 \ReaderSymbol{sec:batches}{A}
   {Sampling constant}{Integer}
-  {The target count factor gives $A=C(q+1)^2$. It controls both the sample size and the heavy point degree bound.}
+  {The constant $A=C(q+1)^2$, where $CU$ bounds the number of determining lines.}
   {}
   {sec:6.1}
 \ReaderSymbol{sec:batches}{k}
-  {Sample size}{Plane count}
-  {Sample $k=768A$ distinct planes per target, or scan the entire array when $t<k$.}
+  {Sample size}{Integer}
+  {The number $k=768A$ of distinct planes sampled through each target line. If $t<k$, the reader scans the full array instead.}
   {}
   {sec:6.1}
 \ReaderSymbol{sec:batches}{H}
-  {Heavy point degree bound}{Line count}
-  {On the degree event each heavy point lies on at most $H=48A$ target lines.}
+  {Degree bound}{Integer}
+  {The number $H=48A$. With probability at least $5/6$ every heavy point lies on at most $H$ target lines.}
   {}
   {lem:overlap}
 \ReaderSymbol{sec:batches}{w_P}
-  {Original plane weight}{Weighted count}
-  {Count raw errors twice and erasures once in $P$ off the target $L$. This bounds every digit cost.}
+  {Weight of a punctured plane}{Integer}
+  {The total weight of the original faults on the lines of $P$ other than $L$, where an error has weight two and an erasure weight one.}
   {}
   {sec:6.1}
 \ReaderSymbol{sec:batches}{W_L}
-  {Punctured star weight}{Weighted count}
-  {Sum the original weights over all planes through the target, excluding the target line itself.}
+  {Weight of a punctured star}{Integer}
+  {The sum of $w_P$ over all planes $P$ through $L$. It is the total fault weight on the lines that meet $L$ and differ from $L$.}
   {}
   {sec:6.1}
 \ReaderAlias{sec:batches}{W_L}{W_M}
 \ReaderSymbol{sec:batches}{\mu_L}
-  {Normalized star weight}{Ratio}
-  {The ratio $\mu_L=W_L/D$ is below one by the promise. It bounds the population mean of the clipped weights.}
+  {Relative star weight}{Real number}
+  {The ratio $\mu_L=W_L/D$. It is less than one under the promise $2e+s<D$.}
   {}
-  {lem:sample}
+  {sec:6.1}
 \ReaderSymbol{sec:batches}{X_P}
-  {Clipped plane weight}{Random variable}
-  {The quantity $\min\{2,w_P/q\}$ bounds the loss in normalized score on the true block.}
+  {Clipped plane weight}{Real number}
+  {The number $X_P=\min\{2,w_P/q\}$ for a plane $P$ through the target line.}
   {}
   {sec:6.1}
 \ReaderSymbol{sec:batches}{\overline X_L}
-  {Sample mean}{Statistic}
-  {Average the clipped weights $X_P$ over the sampled planes through $L$.}
+  {Sample mean}{Random variable}
+  {The mean of $X_P$ over the $k$ planes sampled through $L$.}
   {}
-  {lem:sample}
-\ReaderSymbol{sec:batches}{f_X}
-  {Pencil weight}{Weighted count}
-  {Total fault weight on the lines through $X$. The point is heavy if $f_X>D/8$.}
+  {sec:6.1}
+
+% sec:6.2
+\ReaderSymbol{sec:6.2}{M}
+  {Second line}{Subspace}
+  {A line distinct from $L$. In the lemma both punctured stars have weight above $5D/8$.}
   {}
   {lem:overlap}
+\ReaderSymbol{sec:6.2}{f_X}
+  {Pencil weight}{Integer}
+  {The total fault weight on the lines through the point $X$. The point is heavy if $f_X>D/8$.}
+  {}
+  {sec:6.2}
+
 % sec:limits
 \ReaderUse{sec:limits}{paper-start}{U}
 \ReaderUse{sec:limits}{sec:question}{q}
 \ReaderUse{sec:limits}{sec:question}{B}
 \ReaderUse{sec:limits}{sec:question}{D}
 \ReaderUse{sec:limits}{sec:question}{J}
-\ReaderUse{sec:limits}{sec:question}{e}
-\ReaderUse{sec:limits}{sec:question}{s}
 \ReaderUse{sec:limits}{sec:question}{\varepsilon}
 \ReaderUse{sec:limits}{sec:records}{X}
 \ReaderUse{sec:limits}{sec:lift}{L_0}
 \ReaderSymbol{sec:limits}{A_0}
-  {Reference array}{Exact records}
-  {The reader runs on this unmodified array to produce the reference transcript.}
+  {Reference array}{Exact array}
+  {A fixed array without faults, that is the array of one message.}
   {}
   {sec:limits}
 \ReaderSymbol{sec:limits}{A_1}
-  {Alternative array}{Exact records}
-  {This second message differs from the reference precisely on the chosen support $S$.}
+  {Alternative array}{Exact array}
+  {The array of another message that differs from $A_0$ precisely on the $D$ lines of $S$.}
   {}
   {sec:limits}
 \ReaderSymbol{sec:limits}{S}
   {Difference support}{Set of lines}
-  {All $D$ lines through the chosen point except $L_0$. Each line belongs to a random such support with probability $D/B$.}
+  {The $D$ lines through $X$ other than $L_0$, on which $A_0$ and $A_1$ differ.}
   {}
   {sec:limits}
 \ReaderSymbol{sec:limits}{a}
-  {Replacement allowance}{Integer}
-  {The maximum number $\lfloor(D-1)/2\rfloor$ of replacements allowed without erasures.}
+  {Replacement budget}{Integer}
+  {The number $a=\lfloor(D-1)/2\rfloor$, the largest number of replaced records that the promise allows when there are no erasures.}
   {}
   {sec:7.1}
 \ReaderSymbol{sec:limits}{M}
-  {Probe cap}{Line count}
-  {The reader can query at most $M$ records on a run.}
+  {Probe cap}{Integer}
+  {The largest number of distinct records that the reader probes in any run.}
   {}
   {sec:7.1}
 \ReaderSymbol{sec:limits}{b}
-  {Repetition count}{Integer}
-  {Run $b$ independent two-batch recoveries in parallel and seek a strict majority.}
+  {Number of copies}{Integer}
+  {The number of independent copies of the two-batch algorithm that run in parallel.}
   {}
   {sec:7.2}
 \ReaderSymbol{sec:limits}{Z}
-  {Failed trials}{Random variable}
-  {The number of unsuccessful copies among the $b$ independent trials.}
+  {Failed copies}{Random variable}
+  {The number of the $b$ independent copies that fail on a fixed promised input.}
   {}
   {sec:7.2}
 \ReaderSymbol{sec:limits}{N}
-  {Queries in the support}{Random variable}
-  {Number of distinct lines in $S$ probed on the reference transcript.}
+  {Probes in the support}{Random variable}
+  {The number of distinct lines of $S$ probed in the run on $A_0$.}
   {}
   {sec:7.2}
 
-% Coordinate proof for three pencils.
-\ReaderSymbol{proof-lem:plane}{e_1}
-  {Pencil center}{Basis vector}
-  {The three centers supply a basis $e_1,e_2,e_3$ of the plane's vector space.}
-  {Subtracting an endomorphism makes the heights zero at these points.}
-  {lem:plane}
-\ReaderAlias{proof-lem:plane}{e_1}{e_2,e_3,e_k}
-\ReaderSymbol{proof-lem:plane}{x_i}
-  {Point coordinate}{Field element}
-  {The point representative $x$ is expressed in the basis of pencil centers.}
-  {The difference of normalized heights uses two nonzero coordinates.}
-  {lem:plane}
-\ReaderAlias{proof-lem:plane}{x_i}{x_j,x_k}
-\ReaderSymbol{proof-lem:plane}{h_i(x)}
-  {Height coordinate}{Field element}
-  {This is one component of a representative of the height at $x$.}
-  {Adding a multiple of $x$ shifts both normalized components by the same scalar. Their difference is unchanged.}
-  {lem:plane}
-\ReaderAlias{proof-lem:plane}{h_i(x)}{h_j(x)}
-\ReaderSymbol{proof-lem:plane}{f_{ij}}
-  {Normalized height difference}{Function on nonzero field elements}
-  {The difference $h_i(x)/x_i-h_j(x)/x_j$ depends only on the ratio $x_j/x_i$.}
-  {After the diagonal correction the three functions agree and give a homomorphism from the multiplicative group to the additive group.}
-  {lem:plane}
-\ReaderAlias{proof-lem:plane}{f_{ij}}{f_{12},f_{23},f_{13}}
+% sec:7.3
+\ReaderSymbol{sec:7.3}{e}
+  {Changed records}{Integer}
+  {In this proposition $e=(D-s)/2-1$, the largest number of errors that the promise allows together with $s$ erasures.}
+  {}
+  {prop:verification}
+\ReaderSymbol{sec:7.3}{s}
+  {Erased records}{Zero or one}
+  {In this proposition $s=D\bmod2$, so that $D-s$ is even.}
+  {}
+  {prop:verification}
+\ReaderSymbol{sec:7.3}{\varepsilon}
+  {Error probability}{Real number}
+  {The allowed error probability, with $\varepsilon<1/2$, of a reader that decides on every input whether some message satisfies the promise.}
+  {}
+  {prop:verification}
+
+\ReaderSymbol{sec:records}{\mathbb F_q}{Base field}{Finite field}
+  {The field of $q$ elements over which the projective space is defined, where $q$ is a prime power.}
+  {}{sec:question}
+
+\ReaderSymbol{sec:5.1}{W_j}{Witt vectors}{Ring}
+  {The length $j$ Witt vector ring over $\mathbb F_q$, identified with $R_j$ for $1\le j\le n$.}
+  {}{sec:5.1}
+\ReaderSymbol{sec:5.1}{T}{Presentation variable}{Indeterminate or residue class}
+  {The polynomial variable in the quotient presentation of $R_j$. Its class gives the power basis $1,T,\ldots,T^{f-1}$ over $\mathbb Z/p^j\mathbb Z$.}
+  {}{sec:5.1}
+\ReaderUse{sec:5.2}{sec:5.1}{T}

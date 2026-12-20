@@ -1,16 +1,18 @@
 \section{A sparse set of determining lines}\label{sec:integration}
+\ReaderPlate{6}%
 
 Once we can repair a target line, how many targets do we need?
 A point of large support can be located by two projections from
 points of smaller support. We first have to put the small supports
 in a common frame.
 
-\begin{proposition}\label{prop:integration}
+\begin{proposition}[Determining set of linearly many lines]\label{prop:integration}\uses{sec:records}
 For any ordered basis of $V$, there is a set of at most $CU$ lines,
 where $C=2+2(2+q+q^2)$, whose first-order records determine the
 normalized heights. Integration costs $U\,\mathrm{poly}(q,r)$
 field operations.
-\end{proposition}
+\end{proposition}\uses{lem:plane, eq:record, sec:records}
+\ReaderPlate{5}%
 
 \begin{proof}
 Use coordinates in the chosen basis. Include all lines in the

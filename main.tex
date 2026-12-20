@@ -8,6 +8,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\input{reader-annotations}
 \title{Two-Batch Recovery of Projective Line Records\\at the Unique Decoding Radius}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -29,6 +30,7 @@ requires order $U^2$ probes even with randomized adaptation.
 \end{abstract}
 
 \section{What can a second batch buy?}\label{sec:question}
+\ReaderFocus{thm:access}%
 
 Suppose that two possible transmitted arrays differ only on lines
 through one point. Corrupting just under half those lines in each
@@ -69,7 +71,7 @@ that batch. We count distinct addresses, imposing a worst-case cap
 even on unsuccessful runs. The required output is the entire
 normalized message. Failure includes declining to answer.
 
-\begin{theorem}\label{thm:access}
+\begin{theorem}[Probe counts for adaptive and fixed readers]\label{thm:access}\uses{sec:question, eq:promise, sec:records, sec:5.1}
 For either record model the minimum distance in records is $D$.
 For $0<\varepsilon\le1/3$, the optimal randomized adaptive probe count
 for success probability at least $1-\varepsilon$ on every input
@@ -107,6 +109,7 @@ bounded number of stars covering all uncertain targets. This includes
 uncertainty that emerges only in a later digit. The digits still
 require successive computations.
 
+\ReaderScope{related-storage}{Storage codes}%
 \paragraph{Related problems.}
 Han, Omiwade and Zheng~\cite[Algorithm~1]{han} retrieve additional
 Reed--Solomon symbols when a reconstruction fails a checksum.
@@ -115,6 +118,7 @@ give storage codes with reconstruction from any $k+s+2e$ nodes
 for dimension parameter $k$, $s$ erasures and $e$ errors.
 Here we compare the power of different access rules on the same
 array at its distance limit.
+\ReaderScopeEnd%
 
 Gur and Lachish~\cite[Section~2.5]{gur} share random samples across
 coordinates in a global decoder for exact codewords. In our problem

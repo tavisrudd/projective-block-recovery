@@ -1,4 +1,5 @@
 \section{Recovering successive digits from the same records}\label{sec:lift}
+\ReaderFocus{prop:lift}%
 
 A probe now returns a line record at full precision. Once we know
 the first $k$ digits of every point, we can predict the records
@@ -7,7 +8,7 @@ one digit gives a first-order problem for the correction.
 The important feature for choosing probes is that each line
 retains its original upper bound on the cost of a fault.
 
-\subsection{The frame and the measurements}
+\subsection{The frame and the measurements}\label{sec:5.1}
 
 Write $q=p^f$ and fix $n\ge 2$. We use the unramified rings
 $R_j=W_j(\mathbb F_q)$ of length $j$, for $1\le j\le n$.
@@ -63,9 +64,9 @@ malformed record. It costs one error, as does any disagreement with
 $R_L(v)$. We charge a line only once, regardless of how many entries
 or digits disagree.
 
-\subsection{The correction at a known prefix}
+\subsection{The correction at a known prefix}\label{sec:5.2}
 
-\begin{proposition}\label{prop:lift}
+\begin{proposition}[Recovery of lifts one digit at a time]\label{prop:lift}\uses{eq:record, sec:records, sec:5.1}
 The records encode the normalized lifts injectively with minimum
 block distance $D$. For every lift and every incident pair $(X,L_0)$,
 another lift differing only in the last digit changes precisely the
@@ -76,7 +77,8 @@ determines a first-order reply for the next correction. Its cost
 on that line is at most the original cost, with weights zero for
 agreement, one for erasure and two for error. Thus $2e+s<D$
 suffices for successive recovery at every precision.
-\end{proposition}
+\end{proposition}\uses{eq:record, sec:records, lem:plane-distance, sec:3.1, prop:star, prop:integration, sec:5.1}
+\ReaderPlate{8}%
 
 \begin{proof}
 In $R_{k+1}$ write $\nu_k(p^k a)=a\bmod p$ on the ideal
